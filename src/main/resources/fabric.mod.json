@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "twitchgiveaway",
+  "version": "1.0.0+${mc}",
+  "name": "Twitch Giveaway",
+  "environment": "client",
+  "mixins": ["twitchgiveaway.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.10", "minecraft": "${mc}", "java": ">=21" }
+}

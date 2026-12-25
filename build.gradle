@@ -1,0 +1,23 @@
+plugins {
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+}
+
+// Standard: 1.21.4. Für 1.21.5: gradle build -Pmc=1.21.5
+def mc = findProperty('mc') ?: '1.21.4'
+version = "1.0.0+${mc}"
+group = 'de.twitchgiveaway'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+}
+
+processResources {
+    inputs.property 'mc', mc
+    filesMatching('fabric.mod.json') { expand(mc: mc) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}

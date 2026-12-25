@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "de.twitchgiveaway.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ChatMixin", "TickMixin", "HudMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
